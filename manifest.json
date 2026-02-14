@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "AbrègedIn",
+  "version": "1.0.0",
+  "description": "Abrège les posts trop longs (surement écris avec chatgpt)",
+  "permissions": ["tabs"],
+  "host_permissions": ["https://www.linkedin.com/*", "https://chat.openai.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chat.openai.com/*"],
+      "js": ["chatgpt-no-autofocus.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://chat.openai.com/*"],
+      "js": ["chatgpt-worker.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AbrègedIn – Abrège les posts trop longs",
+    "default_icon": "AbregedIn.png"
+  },
+  "icons": {
+    "16": "AbregedIn.png",
+    "48": "AbregedIn.png",
+    "128": "AbregedIn.png"
+  }
+}

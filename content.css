@@ -1,0 +1,100 @@
+/* Bouton sur les posts LinkedIn */
+.abregedin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  font-weight: 500;
+  color: #0a66c2;
+  background: rgba(10, 102, 194, 0.08);
+  border: 1px solid rgba(10, 102, 194, 0.3);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+/* Bouton icône seul dans la barre de contrôle (à gauche des 3 points) */
+.abregedin-btn-icon {
+  margin: 0;
+  padding: 6px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.abregedin-btn-icon:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: rgba(0, 0, 0, 0.9);
+  transform: scale(1.1);
+}
+.abregedin-btn-icon:active {
+  transform: scale(0.98);
+}
+.abregedin-btn-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.abregedin-btn:hover {
+  background: rgba(10, 102, 194, 0.15);
+  color: #004182;
+}
+.abregedin-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.abregedin-btn:not(.abregedin-btn-icon) svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Popup résumé */
+.abregedin-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(0,0,0,0.2);
+}
+.abregedin-popup-inner {
+  position: fixed;
+  width: 320px;
+  max-width: calc(100vw - 20px);
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #000000e6;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  border: 1px solid #e0e0e0;
+}
+.abregedin-popup-inner strong {
+  display: block;
+  color: #0a66c2;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 6px;
+}
+.abregedin-popup-inner p {
+  margin: 0 0 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.abregedin-popup-close {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #0a66c2;
+  background: transparent;
+  border: 1px solid #0a66c2;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.abregedin-popup-close:hover {
+  background: rgba(10, 102, 194, 0.08);
+}
